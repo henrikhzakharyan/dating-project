@@ -1,19 +1,19 @@
-from telegram import Update
-from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+import asyncio
+import logging
 import os
 from dotenv import load_dotenv
+from aiogram import Bot, Dispatcher
+from handlers.menu import router
 
-load_dotenv()
+async def main():
+    load_dotenv()
+    token = os.getenv("BOT_TOKEN")
 
+    bot = Bot(token=token)
+    dp = Dispatcher()
+    dp.include_router(router)  
+    await dp.start_polling(bot)
 
-TOKEN = os.getenv("TG_TOKEN")
-print(TOKEN)
-async def hello(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(f'Hello {update.effective_user.first_name}')
-
-
-app = ApplicationBuilder().token(TOKEN).build()
-
-app.add_handler(CommandHandler("hello", hello))
-
-app.run_polling()
+if __name__ == "__main__":
+    print("Bot is starting...")
+    asyncio.run(main())

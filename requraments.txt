@@ -1,2 +1,5 @@
-python-telegram-bot
+aiogram
 python-dotenv
+sqlalchemy asyncpg
+alembic
+pydantic_settings
